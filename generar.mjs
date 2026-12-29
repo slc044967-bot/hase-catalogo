@@ -11,6 +11,7 @@ const SOURCES = [
   { nombre: 'models.dev', url: 'https://models.dev', licencia: 'MIT' },
   { nombre: 'Arena leaderboard dataset', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset', licencia: 'CC BY 4.0' },
   { nombre: 'OpenCode Go', url: 'https://opencode.ai/docs/go/', licencia: 'lista oficial pública' },
+  { nombre: 'UGI Leaderboard', url: 'https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard', licencia: 'Apache-2.0' },
   { nombre: 'Venice', url: 'https://api.venice.ai/api/v1/models', licencia: 'lista oficial pública' },
 ]
 
@@ -133,6 +134,32 @@ async function openCodeGo() {
   )
 }
 
+/** a CSV with quoted cells */
+export function csv(text) {
+  const rows = [[]]
+  for (const [, cell, end] of text.replace(/^\uFEFF/, '').matchAll(/("(?:[^"]|"")*"|[^",\r\n]*)(,|\r?\n|$)/g)) {
+    rows.at(-1).push(cell.startsWith('"') ? cell.slice(1, -1).replaceAll('""', '"') : cell)
+    if (end !== ',') rows.push([])
+  }
+  return rows
+}
+
+/** UGI's W/10 by model name; the lowest of the settings it was tried with */
+async function filters() {
+  const [head, ...rows] = csv(await get('https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard/raw/main/ugi-leaderboard-data.csv', 'text'))
+  const name = head.indexOf('author/model_name')
+  const w10 = head.findIndex((column) => column.startsWith('W/10 '))
+  const out = {}
+  for (const row of rows) {
+    const value = Number.parseFloat(row[w10])
+    if (!row[name] || !Number.isFinite(value)) continue
+    const key = loose(row[name])
+    out[key] = Math.min(value, out[key] ?? value)
+  }
+  if (Object.keys(out).length < 100) throw new Error(`UGI: ${Object.keys(out).length} models`)
+  return out
+}
+
 async function venice() {
   const { data } = await get('https://api.venice.ai/api/v1/models?type=all')
   return data.filter((m) => m.model_spec?.uncensored).map((m) => m.id).sort()
@@ -199,6 +226,7 @@ async function main(out, md) {
     opencode_go: await part('OpenCode Go', openCodeGo, previous.opencode_go),
     arena: await part('Arena', arena, previous.arena),
     sin_restricciones: await part('Venice', venice, previous.sin_restricciones ?? []),
+    filtros: await part('UGI', filters, previous.filtros ?? {}),
   }
   // only the placings of models somebody can connect
   const known = new Set([...Object.keys(catalog.modelos), ...Object.keys(catalog.opencode_go)].map(loose))
