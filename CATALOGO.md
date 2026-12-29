@@ -98,4 +98,5 @@
 - [models.dev](https://models.dev), MIT
 - [Arena leaderboard dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset), CC BY 4.0
 - [OpenCode Go](https://opencode.ai/docs/go/), lista oficial pública
+- [UGI Leaderboard](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard), Apache-2.0
 - [Venice](https://api.venice.ai/api/v1/models), lista oficial pública
