@@ -1,4 +1,4 @@
-# Catálogo de modelos (2026-12-30)
+# Catálogo de modelos (2026-12-31)
 
 ## Mejores por proveedor (puesto en Arena)
 
@@ -69,7 +69,7 @@
 | kimi-k3.1-pro | Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research | razona, herramientas, ve imágenes, 1049k | 2 / 10 | 60 | no | 0 | general 53/437, codigo 38/431, matematicas 38/418, redaccion 54/434, agente 29/82, web 27/180 |
 | iceman-contributor-free | Stealth model, free for a limited time | razona, herramientas, 1049k | 0 / 0 | sin datos | sí | sin datos | sin datos |
 | gemini-4-argon | Google's flagship reasoning model for complex software engineering, deep math and science, and long-horizon autonomous agents | razona, herramientas, ve imágenes, 1049k | 4 / 20 | 15 | no | 55 | general 3/437, codigo 4/431, matematicas 2/418, redaccion 3/434, agente 18/82, web 26/180 |
-| hy4 | A next-generation multimodal productivity model with significantly enhanced Agent and complex task execution capabilities. | razona, herramientas, ve imágenes, 1049k | 0.834 / 2.501 | 60 | no | 0 | agente 32/82, web 38/180 |
+| hy4 | A next-generation multimodal productivity model with significantly enhanced Agent and complex task execution capabilities. | razona, herramientas, ve imágenes, 1049k | 0.834 / 2.501 | 15 | no | 0 | agente 32/82, web 38/180 |
 | qwen4-max | Flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks | razona, herramientas, ve imágenes, 1000k | 1.5 / 4.5 | 15 | no | 0 | agente 28/82, web 18/180 |
 | longcat-2.5 | Meituan's multimodal reasoning model for long-horizon coding and agent tasks, with visual understanding and a 1M-token context window | razona, herramientas, ve imágenes, 1000k | 0.3 / 1.2 | 60 | no | 0 | sin datos |
 | step-5 | StepFun's flagship model for agentic work, coding and professional tasks, with native text, image and video input and a 1M-token context window | razona, herramientas, ve imágenes, 1000k | 1 / 2.7 | 15 | no | 0 | sin datos |
@@ -87,8 +87,6 @@
 | deepseek-v4.1-flash-fast | December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building | razona, herramientas, ve imágenes, 1000k | 0.3 / 1.2 | 20 | no | 0 | sin datos |
 | gemini-decision-2 | Google's multimodal decision model that returns calibrated probabilities for up to 1,000 yes/no, choice and score questions over shared text, images, audio, video and PDFs | decision, ve imágenes, 262k | 0.1 / 0 | 10 | no | sin datos | sin datos |
 | jev-1.16 | System One model for fast, typed probabilistic decisions over text or structured state | decision, ve imágenes, 64k | 0.021 / 0 | 10 | no | 0 | sin datos |
-| glm-5.3-fast | Flagship GLM model for long-horizon coding, agents, and complex project delivery | razona, herramientas, 1000k | 2.8 / 8.8 | 20 | no | 0 | sin datos |
-| kimi-k3.1-pro-fast | Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research | razona, herramientas, ve imágenes, 1049k | 4 / 20 | 20 | no | 0 | sin datos |
 | kimi-k3.2-flash | Smaller, faster multimodal Kimi model with a 1M-token context window and always-on reasoning for everyday coding, research, and agentic tasks | razona, herramientas, ve imágenes, 1049k | 0.3 / 1.2 | 15 | no | 0 | general 49/437, codigo 41/431, redaccion 48/434, agente 19/82, web 7/180, imagenes 45/181 |
 | subq-savant-1.4 | Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input | razona, herramientas, ve imágenes, 4194k | 0.1 / 0.5 | 60 | no | 30 | sin datos |
 | subq-savant-1.5 | Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input | razona, herramientas, ve imágenes, 4194k | 0.1 / 0.5 | 60 | no | 30 | sin datos |
