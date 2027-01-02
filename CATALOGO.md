@@ -1,4 +1,4 @@
-# Catálogo de modelos (2027-01-01)
+# Catálogo de modelos (2027-01-02)
 
 ## Mejores por proveedor (puesto en Arena)
 
